@@ -35,6 +35,11 @@ print((data[("Volume","SPY")]<=0).sum())'''
 #clean column structure
 data.columns = data.columns.get_level_values(0)
 data.columns.name = None
+# selecting the required OHLCV columns
+data = data[["Open", "High", "Low", "Close", "Volume"]]
+data.to_csv("spy_ohlcv.csv")
+
+print("\nCleaned market data saved to spy_ohlcv.csv")
 #print('\nCleaned Columns:')
 #print(data.columns)
 #print('\nCleaned Dataset:')
